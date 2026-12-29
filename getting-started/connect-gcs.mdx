@@ -162,6 +162,32 @@ To connect data with GCS in Labellerr:
        - Click SAVE
   </Step>
 
+  <Step title="Allow File Previews in the Browser (CORS)">
+    Labellerr opens some files, such as text files, straight from your bucket in the browser. For this, the bucket needs a CORS rule that allows Labellerr's domain.
+
+    - **Automatic:** if your role includes `storage.buckets.update`, choose the automatic CORS option when you create the connection, and Labellerr adds the rule for you.
+    - **Manual:** save this as `cors.json` and apply it to your bucket:
+
+    ```json
+    [
+      {
+        "origin": ["https://*.labellerr.com"],
+        "method": ["GET", "HEAD", "OPTIONS"],
+        "responseHeader": ["Content-Type", "Access-Control-Allow-Origin", "Origin", "Content-Length"],
+        "maxAgeSeconds": 3600
+      }
+    ]
+    ```
+
+    <Warning>This command replaces every CORS rule on the bucket. If the bucket already has rules, add them to `cors.json` first. To see them, run `gcloud storage buckets describe gs://YOUR_BUCKET_NAME --format="default(cors_config)"`.</Warning>
+
+    ```bash
+    gcloud storage buckets update gs://YOUR_BUCKET_NAME --cors-file=cors.json
+    ```
+
+    <Note>Without this rule, import and export still work, but some files may not open in the labelling screen.</Note>
+  </Step>
+
   <Step title="Use the Labellerr tool to Access the GCS Data">
     Click 'Google Cloud Storage' from the sources list and then 'Create New Connection'. There are two options to connect your data through 'Private Bucket' and 'Public Bucket'.
 
