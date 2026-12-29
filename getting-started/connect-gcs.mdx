@@ -179,6 +179,8 @@ To connect data with GCS in Labellerr:
     ]
     ```
 
+    <Warning>This command replaces every CORS rule on the bucket. If the bucket already has rules, add them to `cors.json` first. To see them, run `gcloud storage buckets describe gs://YOUR_BUCKET_NAME --format="default(cors_config)"`.</Warning>
+
     ```bash
     gcloud storage buckets update gs://YOUR_BUCKET_NAME --cors-file=cors.json
     ```
